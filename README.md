@@ -59,20 +59,20 @@ The catalog contains **six** Jotun products, backed by official Egypt pages and 
 
 ## Install and run
 
-Prerequisites: Python 3.11, [Ollama](https://ollama.com/) running locally, network access for first embedding-model download and for the Ollama model pull, and enough free RAM/disk for both models. No API key or paid service is required.
+Prerequisites include Python 3.11, [uv](https://docs.astral.sh/uv/getting-started/installation/), [Ollama](https://ollama.com/) running locally, and network access for the embedding and Ollama model downloads. The generation model is `qwen3:4b-q4_K_M`. Allow several GB of disk space and sufficient RAM to load it. No API key is required.
 
 ```powershell
 git clone https://github.com/mohamedkhattab74/PaintMind-AI.git
 cd PaintMind-AI
 py -3.11 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.lock
+uv pip install --python .venv\Scripts\python.exe -r requirements.lock
 Copy-Item .env.example .env
 ollama pull qwen3:4b-q4_K_M
 .venv\Scripts\python.exe -m src.rag --build
 .venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-On macOS/Linux, use `python3.11 -m venv .venv`, `source .venv/bin/activate`, then `python -m pip ...`. Start Ollama if it is not already running (`ollama serve`). The `.env` file configures the local Ollama model and endpoint; no key is needed. `requirements.lock` pins the versions tested on Windows; `requirements.txt` lists the top-level compatible ranges. The FAISS index is rebuilt from checked-in records and written to `.cache/faiss` (ignored by Git). `app.py` builds an in-memory index for the AI tab on first use. Open the local URL printed by Streamlit. Model downloads may take time; the catalog and calculator remain useful immediately.
+On macOS/Linux, use `python3.11 -m venv .venv` and `uv pip install --python .venv/bin/python -r requirements.lock`, then activate the environment and use `python` for the commands below. Start Ollama if it is not already running (`ollama serve`) before pulling the model. The `.env` file configures the local Ollama model and endpoint; no key is needed. `requirements.lock` pins the versions tested on Windows; `requirements.txt` lists the top-level compatible ranges. The FAISS index is rebuilt from checked-in records and written to `.cache/faiss` (ignored by Git). `app.py` builds an in-memory index for the AI tab on first use. Open the local URL printed by Streamlit. Model downloads may take time; the catalog and calculator remain useful immediately.
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -q
