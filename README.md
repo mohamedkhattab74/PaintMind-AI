@@ -3,6 +3,17 @@
 **Intelligent Paint Store Assistant & Sales Advisor**
 **Author:** Mohamed Ahmed Khattab · Tips Hindawi LLM Program graduation project
 
+## Challenge submission
+
+| Field | Value |
+| --- | --- |
+| Full name | Mohamed Ahmed Khattab |
+| Project | PaintMind AI |
+| GitHub username | [mohamedkhattab74](https://github.com/mohamedkhattab74) |
+| Challenge batch | June–July 2026 |
+| Training program | Large Language Models (LLMs) Program |
+| Organization | [Edrak for Ai](https://edrak4ai.com/en) |
+
 PaintMind AI helps customers compare paint products, estimate wall paint quantities, inspect source references and explore synthetic cost examples. It combines a small sourced manufacturer catalog with FAISS retrieval, local language generation, structured parsing and deterministic arithmetic.
 
 > **Data notice:** The catalog has six official-source product summaries. All prices are synthetic demonstration numbers, not real quotes or inventory. Unknown specifications are left blank.
