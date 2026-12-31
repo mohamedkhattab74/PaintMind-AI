@@ -1,0 +1,324 @@
+[
+  {
+    "question": "I want to paint a bedroom that is 4 meters long, 5 meters wide, and 3 meters high. The opening area is exactly 0 square meters. I want two coats of Jotun Fenomastic Wonderwall. My budget is 3000 EGP. Calculate the required paint quantity, package sizes, estimated cost, and budget status.",
+    "raw_extraction": "{\n  \"intent\": \"calculate\",\n  \"length_m\": 4,\n  \"width_m\": 5,\n  \"height_m\": 3,\n  \"openings_m2\": 0,\n  \"budget_egp\": 3000,\n  \"use\": \"interior\",\n  \"finish\": null,\n  \"color\": \"\",\n  \"washable\": null,\n  \"coats\": 2,\n  \"product_names\": [\"Jotun Fenomastic Wonderwall\"]\n}",
+    "normalized_extraction": {
+      "length_m": 4.0,
+      "width_m": 5.0,
+      "height_m": 3.0,
+      "openings_m2": 0,
+      "budget_egp": 3000.0,
+      "use": "interior",
+      "finish": null,
+      "color": null,
+      "washable": null,
+      "coats": 2,
+      "intent": "calculate",
+      "product_names": [
+        "Fenomastic Wonderwall"
+      ]
+    },
+    "requirements": {
+      "length_m": 4.0,
+      "width_m": 5.0,
+      "height_m": 3.0,
+      "openings_m2": 0,
+      "budget_egp": 3000.0,
+      "use": "interior",
+      "coats": 2,
+      "intent": "calculate",
+      "product_names": [
+        "Fenomastic Wonderwall"
+      ]
+    },
+    "retrieved_ids": [
+      "JOT-WON",
+      "data/faq.md",
+      "JOT-ETER",
+      "JOT-CLM",
+      "JOT-MPC",
+      "JOT-CX"
+    ],
+    "candidate_ids": [
+      "JOT-WON"
+    ],
+    "missing": [],
+    "calculations": {
+      "net_area_m2": 54.0,
+      "recommendations": [
+        {
+          "name": "Fenomastic Wonderwall",
+          "estimate": {
+            "optimistic_l": 8.503937007874017,
+            "conservative_l": 14.210526315789474,
+            "packages": {
+              "1.0": 2,
+              "3.0": 1,
+              "10.0": 1
+            },
+            "purchased_l": 15.0,
+            "surplus_l": 0.7894736842105257,
+            "estimated_cost_egp": 4250.0,
+            "price_type": "synthetic demonstration price",
+            "budget_status": "over budget",
+            "budget_difference_egp": 1250.0,
+            "coats": 2
+          }
+        }
+      ],
+      "missing": [],
+      "assumptions": []
+    },
+    "raw_answer": "{\n  \"customer_intent\": \"calculate\",\n  \"recommendation_reasons\": [\n    \"The calculated paint quantity for two coats of Jotun Fenomastic Wonderwall is 15 liters, which is sufficient for the given area and coatings.\",\n    \"The estimated cost for 15 liters of Fenomastic Wonderwall is 4250 EGP, which exceeds the budget of 3000 EGP.\"\n  ],\n  \"application_instructions\": \"Apply two coats of Jotun Fenomastic Wonderwall using a roller, and brush corners as needed. Ensure the surface is clean and dry before application.\",\n  \"assumptions\": [],\n  \"follow_up_question\": \"Would you like to consider a different paint product or a different number of coats to stay within your budget?\"\n}",
+    "result": {
+      "customer_intent": "calculate",
+      "language": "en",
+      "recommendation_reasons": [
+        "Fenomastic Wonderwall: verified interior use, silky finish, washable"
+      ],
+      "application_instructions": "roller recommended; brush for corners",
+      "follow_up_question": null,
+      "requirements": {
+        "length_m": 4.0,
+        "width_m": 5.0,
+        "height_m": 3.0,
+        "openings_m2": 0,
+        "budget_egp": 3000.0,
+        "use": "interior",
+        "coats": 2,
+        "intent": "calculate",
+        "product_names": [
+          "Fenomastic Wonderwall"
+        ]
+      },
+      "missing_information": [],
+      "recommended_products": [
+        {
+          "product_id": "JOT-WON",
+          "name": "Fenomastic Wonderwall",
+          "use": "interior",
+          "finish": "silky",
+          "source_url": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+          "estimate": {
+            "optimistic_l": 8.503937007874017,
+            "conservative_l": 14.210526315789474,
+            "packages": {
+              "1.0": 2,
+              "3.0": 1,
+              "10.0": 1
+            },
+            "purchased_l": 15.0,
+            "surplus_l": 0.7894736842105257,
+            "estimated_cost_egp": 4250.0,
+            "price_type": "synthetic demonstration price",
+            "budget_status": "over budget",
+            "budget_difference_egp": 1250.0,
+            "coats": 2
+          }
+        }
+      ],
+      "estimated_paintable_area_m2": 54.0,
+      "assumptions": [],
+      "conflicts": [],
+      "retrieved_references": [
+        {
+          "title": "Technical Data Sheet - Fenomastic Wonderwall",
+          "source": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+          "section": "pp. 1-3; 2023-06-06"
+        },
+        {
+          "title": "faq.md",
+          "source": "data/faq.md",
+          "section": null
+        },
+        {
+          "title": "Jotashield Eterna - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "Jotashield ColourLast Matt - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-colourlast-matt",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "Majestic Pure Color - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+          "section": "About; Technical details; Key features"
+        },
+        {
+          "title": "Jotashield ColourXtreme - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/jotashield-colourxtreme",
+          "section": "About; Technical details; Key features"
+        }
+      ]
+    }
+  },
+  {
+    "question": "عندي أوضة نوم 4 في 5 متر وارتفاع الحوائط 3 متر، مفيش فتحات هنخصمها من المساحة، وعايز أدهن وشين بدهان جوتن قابل للغسيل. الميزانية 3000 جنيه. رشحلي منتج مناسب واحسبلي الكمية والتكلفة وعدد العبوات ووريني مصادر معلوماتك.",
+    "raw_extraction": "{\n  \"intent\": \"recommend\",\n  \"length_m\": 4,\n  \"width_m\": 5,\n  \"height_m\": 3,\n  \"openings_m2\": null,\n  \"budget_egp\": 3000,\n  \"use\": \"interior\",\n  \"finish\": null,\n  \"color\": \"white\",\n  \"washable\": true,\n  \"coats\": 1,\n  \"product_names\": [\"Paint\"]\n}",
+    "normalized_extraction": {
+      "length_m": 4.0,
+      "width_m": 5.0,
+      "height_m": 3.0,
+      "openings_m2": 0,
+      "budget_egp": 3000.0,
+      "use": "interior",
+      "finish": null,
+      "color": null,
+      "washable": true,
+      "coats": 2,
+      "intent": "calculate",
+      "product_names": []
+    },
+    "requirements": {
+      "length_m": 4.0,
+      "width_m": 5.0,
+      "height_m": 3.0,
+      "openings_m2": 0,
+      "budget_egp": 3000.0,
+      "use": "interior",
+      "washable": true,
+      "coats": 2,
+      "intent": "calculate"
+    },
+    "retrieved_ids": [
+      "JOT-WON",
+      "JOT-MPC",
+      "JOT-ETER",
+      "JOT-CLM",
+      "JOT-JMAT",
+      "data/painting_guide.md"
+    ],
+    "candidate_ids": [
+      "JOT-WON",
+      "JOT-MPC"
+    ],
+    "missing": [],
+    "calculations": {
+      "net_area_m2": 54.0,
+      "recommendations": [
+        {
+          "name": "Fenomastic Wonderwall",
+          "estimate": {
+            "optimistic_l": 8.503937007874017,
+            "conservative_l": 14.210526315789474,
+            "packages": {
+              "1.0": 2,
+              "3.0": 1,
+              "10.0": 1
+            },
+            "purchased_l": 15.0,
+            "surplus_l": 0.7894736842105257,
+            "estimated_cost_egp": 4250.0,
+            "price_type": "synthetic demonstration price",
+            "budget_status": "over budget",
+            "budget_difference_egp": 1250.0,
+            "coats": 2
+          }
+        },
+        {
+          "name": "Majestic Pure Color",
+          "estimate": {
+            "note": "Verified m²/L coverage or Egypt package sizes unavailable"
+          }
+        }
+      ],
+      "missing": [],
+      "assumptions": []
+    },
+    "raw_answer": "{\n  \"customer_intent\": \"calculate\",\n  \"recommendation_reasons\": [\n    \"The customer wants to paint an interior space with a washable paint, and the Fenomastic Wonderwall is a suitable product for this purpose.\",\n    \"The calculated area is 54 m², and the Fenomastic Wonderwall has a coverage range of 7.6 to 12.7 m² per liter, making it a viable option.\",\n    \"The customer has a budget of 3000 EGP, but the calculated cost for Fenomastic Wonderwall is 4250 EGP, which exceeds the budget.\"\n  ],\n  \"application_instructions\": \"Apply the paint using a roller, and use a brush for corners. Ensure the surface is clean and dry before application. Apply two coats as recommended.\",\n  \"assumptions\": [\n    \"The surface area is 54 m², calculated as length × width × height, with no openings.\",\n    \"The paint is applied in two coats as specified.\",\n    \"The coverage rate of 7.6 to 12.7 m² per liter is used for the calculation.\"\n  ],\n  \"follow_up_question\": \"Would you like to consider other paint options that fit within the budget, or are you open to adjusting the number of coats or the type of paint?\"\n}",
+    "result": {
+      "customer_intent": "calculate",
+      "language": "ar",
+      "recommendation_reasons": [
+        "Fenomastic Wonderwall: verified interior use, silky finish, washable",
+        "Majestic Pure Color: verified interior use, matt finish, washable"
+      ],
+      "application_instructions": "roller recommended; brush for corners",
+      "follow_up_question": null,
+      "requirements": {
+        "length_m": 4.0,
+        "width_m": 5.0,
+        "height_m": 3.0,
+        "openings_m2": 0,
+        "budget_egp": 3000.0,
+        "use": "interior",
+        "washable": true,
+        "coats": 2,
+        "intent": "calculate"
+      },
+      "missing_information": [],
+      "recommended_products": [
+        {
+          "product_id": "JOT-WON",
+          "name": "Fenomastic Wonderwall",
+          "use": "interior",
+          "finish": "silky",
+          "source_url": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+          "estimate": {
+            "optimistic_l": 8.503937007874017,
+            "conservative_l": 14.210526315789474,
+            "packages": {
+              "1.0": 2,
+              "3.0": 1,
+              "10.0": 1
+            },
+            "purchased_l": 15.0,
+            "surplus_l": 0.7894736842105257,
+            "estimated_cost_egp": 4250.0,
+            "price_type": "synthetic demonstration price",
+            "budget_status": "over budget",
+            "budget_difference_egp": 1250.0,
+            "coats": 2
+          }
+        },
+        {
+          "product_id": "JOT-MPC",
+          "name": "Majestic Pure Color",
+          "use": "interior",
+          "finish": "matt",
+          "source_url": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+          "estimate": {
+            "note": "Verified m²/L coverage or Egypt package sizes unavailable"
+          }
+        }
+      ],
+      "estimated_paintable_area_m2": 54.0,
+      "assumptions": [],
+      "conflicts": [],
+      "retrieved_references": [
+        {
+          "title": "Technical Data Sheet - Fenomastic Wonderwall",
+          "source": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+          "section": "pp. 1-3; 2023-06-06"
+        },
+        {
+          "title": "Majestic Pure Color - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+          "section": "About; Technical details; Key features"
+        },
+        {
+          "title": "Jotashield Eterna - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "Jotashield ColourLast Matt - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-colourlast-matt",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "Jotashield Matt - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/jotashield-matt",
+          "section": "About; Technical details; Key features"
+        },
+        {
+          "title": "painting_guide.md",
+          "source": "data/painting_guide.md",
+          "section": null
+        }
+      ]
+    }
+  }
+]

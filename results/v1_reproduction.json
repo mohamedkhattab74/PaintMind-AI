@@ -1,0 +1,142 @@
+[
+  {
+    "question": "I want to paint a bedroom that is 4 meters long, 5 meters wide, and 3 meters high. The opening area is exactly 0 square meters. I want two coats of Jotun Fenomastic Wonderwall. My budget is 3000 EGP. Calculate the required paint quantity, package sizes, estimated cost, and budget status.",
+    "calls": [
+      {
+        "prompt": "You are PaintMind AI. Extract customer facts from the latest message and short history.\nReturn JSON only. Do not infer missing dimensions, coverage, package sizes, prices, or color availability.\nFields: intent (recommend|compare|calculate|question), length_m, width_m, height_m, openings_m2,\nbudget_egp, use (interior|exterior|null), finish (matt|silk|gloss|null), color, washable, coats, product_names.\n\"Paint\" or \"دهان\" is a product type, not a finish; use null if no actual finish is stated.\nUse null when unknown, except product_names must be [] when no product is named. All dimensions are metres and opening area is square metres.\nHistory: []\nMessage: I want to paint a bedroom that is 4 meters long, 5 meters wide, and 3 meters high. The opening area is exactly 0 square meters. I want two coats of Jotun Fenomastic Wonderwall. My budget is 3000 EGP. Calculate the required paint quantity, package sizes, estimated cost, and budget status.\nJSON:",
+        "output": "{\n  \"intent\": \"calculate\",\n  \"length_m\": 4,\n  \"width_m\": 5,\n  \"height_m\": 3,\n  \"openings_m2\": 0,\n  \"budget_egp\": 3000,\n  \"use\": \"interior\",\n  \"finish\": null,\n  \"color\": \"\",\n  \"washable\": null,\n  \"coats\": 2,\n  \"product_names\": [\"Jotun Fenomastic Wonderwall\"]\n}"
+      },
+      {
+        "prompt": "You are PaintMind AI, a paint-store educational advisor. Answer in the customer's language.\nUse only the retrieved facts below. Do not invent product specifications, color stock, or calculations.\nThe calculations are deterministic and supplied below. Synthetic prices are examples, not market quotes.\nIf a requested fact is absent, state that it is unverified. Include a follow-up question when needed.\nReturn JSON only with fields: customer_intent, recommendation_reasons, application_instructions,\nassumptions, follow_up_question. Each field is a string or null; recommendation_reasons may be a list of strings.\nQuestion: I want to paint a bedroom that is 4 meters long, 5 meters wide, and 3 meters high. The opening area is exactly 0 square meters. I want two coats of Jotun Fenomastic Wonderwall. My budget is 3000 EGP. Calculate the required paint quantity, package sizes, estimated cost, and budget status.\nExtracted facts: {\"intent\": \"calculate\", \"length_m\": 4, \"width_m\": 5, \"height_m\": 3, \"openings_m2\": 0, \"budget_egp\": 3000, \"use\": \"interior\", \"color\": \"\", \"coats\": 2, \"product_names\": [\"Jotun Fenomastic Wonderwall\"]}\nRetrieved context: name: Fenomastic Wonderwall\nArabic search aliases (project-authored): فينوماستك وندروول دهان داخلي حريري قابل للغسيل\nproduct_id: JOT-WON\nmanufacturer: Jotun\ncategory: topcoat\nuse: interior\nsurfaces: cement plaster; concrete; block work; rendered surfaces; gypsum board\nfinish: silky\nwashable: yes\ncoverage_min_m2_per_l: 7.6\ncoverage_max_m2_per_l: 12.7\ncoats: 2\npackages_l: 1;3;10\napplication: roller recommended; brush for corners\nprimer: Fenomastic Emulsion Primer or PVA Primer\nlimitations: Theoretical coverage varies with surface and film thickness; verify color availability\nsource_url: https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf\nsource_title: Technical Data Sheet - Fenomastic Wonderwall\nsource_section: pp. 1-3; 2023-06-06\nretrieved: 2026-12-31\nverification: official TDS verified\nfeatures: luxurious silky finish; superior washability; high traffic interior areas\n\n# FAQ (demonstration)\n\nQ: Is the cost a store quote? A: No. Prices in this project are synthetic examples in Egyptian pounds.\n\nQ: Can the system guarantee a beige shade? A: No. Confirm the exact tint and availability with a retailer.\n\nQ: Why can a product lack a quantity estimate? A: The verified source may omit a clear square-meters-per-litre rate or Egypt package sizes.\n\n\nname: Jotashield Eterna\nArabic search aliases (project-authored): جوتاشيلد اترنا دهان خارجي حريري\nproduct_id: JOT-ETER\nmanufacturer: Jotun\ncategory: topcoat\nuse: exterior\nsurfaces: concrete; masonry; plaster\nfinish: silk\nwashable: yes\ncoats: 2\nlimitations: Website shows 8.5 sq/m under coverage without explicit per-litre unit; excluded from quantity calculation\nsource_url: https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna\nsource_title: Jotashield Eterna - Egypt\nsource_section: Discover; product details\nretrieved: 2026-12-31\nverification: official product page partially specified\nfeatures: anti dust technology; washability; colour performance\nCalculations and candidate products: {\"net_area_m2\": 54.0, \"recommendations\": [], \"missing\": [], \"assumptions\": []}\nJSON:",
+        "output": "{\n  \"customer_intent\": \"calculate\",\n  \"recommendation_reasons\": [\n    \"The calculated net area for the bedroom is 54.0 square meters.\",\n    \"The product 'Jotun Fenomastic Wonderwall' is suitable for interior use.\",\n    \"Two coats of the product are required.\"\n  ],\n  \"application_instructions\": \"Apply two coats of Jotun Fenomastic Wonderwall using a roller, and use a brush for corners. Ensure the surface is clean and dry before application.\",\n  \"assumptions\": [\n    \"The coverage rate of 7.6 to 12.7 square meters per liter is accurate for the given surface type.\",\n    \"The product is suitable for the specified interior use and surface type.\",\n    \"The calculated net area is correct based on the given dimensions and no openings.\"\n  ],\n  \"follow_up_question\": \"Are you sure about the exact color you want? The color availability needs to be confirmed with a retailer.\"\n}"
+      }
+    ],
+    "result": {
+      "customer_intent": "calculate",
+      "recommendation_reasons": [],
+      "application_instructions": null,
+      "follow_up_question": "Are you sure about the exact color you want? The color availability needs to be confirmed with a retailer.",
+      "requirements": {
+        "intent": "calculate",
+        "length_m": 4,
+        "width_m": 5,
+        "height_m": 3,
+        "openings_m2": 0,
+        "budget_egp": 3000,
+        "use": "interior",
+        "color": "",
+        "coats": 2,
+        "product_names": [
+          "Jotun Fenomastic Wonderwall"
+        ]
+      },
+      "missing_information": [],
+      "recommended_products": [],
+      "estimated_paintable_area_m2": 54.0,
+      "assumptions": [],
+      "retrieved_references": [
+        {
+          "title": "Technical Data Sheet - Fenomastic Wonderwall",
+          "source": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+          "section": "pp. 1-3; 2023-06-06"
+        },
+        {
+          "title": "faq.md",
+          "source": "data/faq.md",
+          "section": null
+        },
+        {
+          "title": "Jotashield Eterna - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "Majestic Pure Color - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+          "section": "About; Technical details; Key features"
+        },
+        {
+          "title": "Jotashield ColourLast Matt - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-colourlast-matt",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "painting_guide.md",
+          "source": "data/painting_guide.md",
+          "section": null
+        }
+      ]
+    }
+  },
+  {
+    "question": "عندي أوضة نوم 4 في 5 متر وارتفاع الحوائط 3 متر، مفيش فتحات هنخصمها من المساحة، وعايز أدهن وشين بدهان جوتن قابل للغسيل. الميزانية 3000 جنيه. رشحلي منتج مناسب واحسبلي الكمية والتكلفة وعدد العبوات ووريني مصادر معلوماتك.",
+    "calls": [
+      {
+        "prompt": "You are PaintMind AI. Extract customer facts from the latest message and short history.\nReturn JSON only. Do not infer missing dimensions, coverage, package sizes, prices, or color availability.\nFields: intent (recommend|compare|calculate|question), length_m, width_m, height_m, openings_m2,\nbudget_egp, use (interior|exterior|null), finish (matt|silk|gloss|null), color, washable, coats, product_names.\n\"Paint\" or \"دهان\" is a product type, not a finish; use null if no actual finish is stated.\nUse null when unknown, except product_names must be [] when no product is named. All dimensions are metres and opening area is square metres.\nHistory: []\nMessage: عندي أوضة نوم 4 في 5 متر وارتفاع الحوائط 3 متر، مفيش فتحات هنخصمها من المساحة، وعايز أدهن وشين بدهان جوتن قابل للغسيل. الميزانية 3000 جنيه. رشحلي منتج مناسب واحسبلي الكمية والتكلفة وعدد العبوات ووريني مصادر معلوماتك.\nJSON:",
+        "output": "{\n  \"intent\": \"recommend\",\n  \"length_m\": 4,\n  \"width_m\": 5,\n  \"height_m\": 3,\n  \"openings_m2\": null,\n  \"budget_egp\": 3000,\n  \"use\": \"interior\",\n  \"finish\": null,\n  \"color\": \"white\",\n  \"washable\": true,\n  \"coats\": 1,\n  \"product_names\": [\"Paint\"]\n}"
+      },
+      {
+        "prompt": "You are PaintMind AI, a paint-store educational advisor. Answer in the customer's language.\nUse only the retrieved facts below. Do not invent product specifications, color stock, or calculations.\nThe calculations are deterministic and supplied below. Synthetic prices are examples, not market quotes.\nIf a requested fact is absent, state that it is unverified. Include a follow-up question when needed.\nReturn JSON only with fields: customer_intent, recommendation_reasons, application_instructions,\nassumptions, follow_up_question. Each field is a string or null; recommendation_reasons may be a list of strings.\nQuestion: عندي أوضة نوم 4 في 5 متر وارتفاع الحوائط 3 متر، مفيش فتحات هنخصمها من المساحة، وعايز أدهن وشين بدهان جوتن قابل للغسيل. الميزانية 3000 جنيه. رشحلي منتج مناسب واحسبلي الكمية والتكلفة وعدد العبوات ووريني مصادر معلوماتك.\nExtracted facts: {\"intent\": \"recommend\", \"length_m\": 4, \"width_m\": 5, \"height_m\": 3, \"budget_egp\": 3000, \"use\": \"interior\", \"color\": \"white\", \"washable\": true, \"coats\": 1, \"product_names\": [\"Paint\"]}\nRetrieved context: name: Fenomastic Wonderwall\nArabic search aliases (project-authored): فينوماستك وندروول دهان داخلي حريري قابل للغسيل\nproduct_id: JOT-WON\nmanufacturer: Jotun\ncategory: topcoat\nuse: interior\nsurfaces: cement plaster; concrete; block work; rendered surfaces; gypsum board\nfinish: silky\nwashable: yes\ncoverage_min_m2_per_l: 7.6\ncoverage_max_m2_per_l: 12.7\ncoats: 2\npackages_l: 1;3;10\napplication: roller recommended; brush for corners\nprimer: Fenomastic Emulsion Primer or PVA Primer\nlimitations: Theoretical coverage varies with surface and film thickness; verify color availability\nsource_url: https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf\nsource_title: Technical Data Sheet - Fenomastic Wonderwall\nsource_section: pp. 1-3; 2023-06-06\nretrieved: 2026-12-31\nverification: official TDS verified\nfeatures: luxurious silky finish; superior washability; high traffic interior areas\n\nname: Majestic Pure Color\nArabic search aliases (project-authored): ماجستيك بيور كولور دهان داخلي مطفي قابل للغسيل\nproduct_id: JOT-MPC\nmanufacturer: Jotun\ncategory: topcoat\nuse: interior\nsurfaces: cement plaster; concrete; masonry\nfinish: matt\nwashable: yes\nlimitations: Coverage, coats and Egypt packages not verified\nsource_url: https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap\nsource_title: Majestic Pure Color - Egypt\nsource_section: About; Technical details; Key features\nretrieved: 2026-12-31\nverification: official product page verified\nfeatures: anti bacterial; anti fungal; anti reflective; washable premium matt\n\nname: Jotashield Eterna\nArabic search aliases (project-authored): جوتاشيلد اترنا دهان خارجي حريري\nproduct_id: JOT-ETER\nmanufacturer: Jotun\ncategory: topcoat\nuse: exterior\nsurfaces: concrete; masonry; plaster\nfinish: silk\nwashable: yes\ncoats: 2\nlimitations: Website shows 8.5 sq/m under coverage without explicit per-litre unit; excluded from quantity calculation\nsource_url: https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna\nsource_title: Jotashield Eterna - Egypt\nsource_section: Discover; product details\nretrieved: 2026-12-31\nverification: official product page partially specified\nfeatures: anti dust technology; washability; colour performance\nCalculations and candidate products: {\"net_area_m2\": 54.0, \"recommendations\": [], \"missing\": [], \"assumptions\": [\"Opening area assumed 0 m²; supply door/window dimensions for a better estimate\"]}\nJSON:",
+        "output": "{\n  \"customer_intent\": \"recommend\",\n  \"recommendation_reasons\": [\n    \"The customer wants to paint an interior wall with a washable paint, and the Fenomastic Wonderwall is a suitable product for interior use with a silky finish and washable properties.\",\n    \"The calculated area is 54 m², and the product has a coverage range of 7.6 to 12.7 m² per liter, making it a viable option for the budget.\"\n  ],\n  \"application_instructions\": \"Apply the paint using a roller, and use a brush for corners. Ensure the surface is clean and dry before application. Apply the paint in a single coat as per the customer's request.\",\n  \"assumptions\": [\n    \"Opening area assumed 0 m²; supply door/window dimensions for a better estimate\",\n    \"The product is being used for interior walls, and the customer has not specified any special surface requirements.\"\n  ],\n  \"follow_up_question\": \"هل ترغب في تأكيد حجم المكان أو إضافة معلومات عن الأبواب والنوافذ لحساب الكمية بدقة أكبر؟\"\n}"
+      }
+    ],
+    "result": {
+      "customer_intent": "recommend",
+      "recommendation_reasons": [],
+      "application_instructions": null,
+      "follow_up_question": "هل ترغب في تأكيد حجم المكان أو إضافة معلومات عن الأبواب والنوافذ لحساب الكمية بدقة أكبر؟",
+      "requirements": {
+        "intent": "recommend",
+        "length_m": 4,
+        "width_m": 5,
+        "height_m": 3,
+        "budget_egp": 3000,
+        "use": "interior",
+        "color": "white",
+        "washable": true,
+        "coats": 1,
+        "product_names": [
+          "Paint"
+        ]
+      },
+      "missing_information": [],
+      "recommended_products": [],
+      "estimated_paintable_area_m2": 54.0,
+      "assumptions": [
+        "Opening area assumed 0 m²; supply door/window dimensions for a better estimate"
+      ],
+      "retrieved_references": [
+        {
+          "title": "Technical Data Sheet - Fenomastic Wonderwall",
+          "source": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+          "section": "pp. 1-3; 2023-06-06"
+        },
+        {
+          "title": "Majestic Pure Color - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+          "section": "About; Technical details; Key features"
+        },
+        {
+          "title": "Jotashield Eterna - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna",
+          "section": "Discover; product details"
+        },
+        {
+          "title": "Jotashield Matt - Egypt",
+          "source": "https://www.jotun.com/eg-en/products-and-services/products/jotashield-matt",
+          "section": "About; Technical details; Key features"
+        },
+        {
+          "title": "painting_guide.md",
+          "source": "data/painting_guide.md",
+          "section": null
+        },
+        {
+          "title": "Jotashield ColourLast Matt - Egypt",
+          "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-colourlast-matt",
+          "section": "Discover; product details"
+        }
+      ]
+    }
+  }
+]

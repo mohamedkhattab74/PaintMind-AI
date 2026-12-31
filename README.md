@@ -22,6 +22,12 @@ PaintMind AI helps customers compare paint products, estimate wall paint quantit
 
 Paint customers often know room dimensions and desired finish but lack a reliable way to connect those details to product data and package quantities. PaintMind makes its assumptions and references visible. If the needed data is not verified, it says so.
 
+## V1.1 stability branch
+
+This branch fixes product name matching, explicit zero openings, Arabic numbers, conversation updates and source rendering. The submitted `v1.0.0` tag remains unchanged. See the [stability report](docs/V1_1_STABILITY_REPORT.md) for the audit and live test results.
+
+With Ollama running and the environment installed, use `.venv\Scripts\python.exe evaluate_stability.py` to run the live regression suite. It records each attempt in `results/v1_1_live.json`. Use `.venv\Scripts\python.exe trace_stability.py` to record the two original prompts through the pipeline.
+
 ## Features
 
 - AI chat advisor with English and Arabic prompts when the local model is available.

@@ -1,4 +1,7 @@
 """Taught LangChain structured parser with final validation."""
+import json
+import re
+from math import isfinite
 from langchain_classic.output_parsers import ResponseSchema, StructuredOutputParser
 
 
@@ -22,6 +25,28 @@ ANSWER_PARSER = parser_for([
     ("follow_up_question", "string or null")])
 
 
+def parse_extraction(raw):
+    """Fill omitted optional fields before applying the course parser."""
+    text = raw.strip()
+    if text.startswith('```'):
+        text = re.sub(r'^```(?:json)?\s*|\s*```$', '', text, flags=re.I)
+    obj = json.loads(text)
+    if not isinstance(obj, dict):
+        raise ValueError('Extraction must be a JSON object')
+    defaults = {key: None for key in ('length_m', 'width_m', 'height_m', 'openings_m2',
+                                      'budget_egp', 'use', 'finish', 'color', 'washable', 'coats')}
+    defaults.update({'intent': 'question', 'product_names': []})
+    defaults.update(obj)
+    for field in ('length_m', 'width_m', 'height_m', 'openings_m2', 'budget_egp', 'coats'):
+        value = defaults[field]
+        if isinstance(value, str):
+            try:
+                defaults[field] = float(value.strip())
+            except ValueError:
+                defaults[field] = None
+    return EXTRACTION_PARSER.parse(json.dumps(defaults, ensure_ascii=False))
+
+
 def validate_extraction(value):
     if value["intent"] not in {"recommend", "compare", "calculate", "question"}:
         raise ValueError("Invalid intent")
@@ -39,7 +64,7 @@ def validate_extraction(value):
         raise ValueError("product_names must be a list")
     for field in ("length_m", "width_m", "height_m", "openings_m2", "budget_egp", "coats"):
         number = value[field]
-        if number is not None and (not isinstance(number, (int, float)) or isinstance(number, bool)):
+        if number is not None and (not isinstance(number, (int, float)) or isinstance(number, bool) or not isfinite(number)):
             raise ValueError(f"{field} must be numeric or null")
     return value
 

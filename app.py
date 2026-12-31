@@ -22,30 +22,52 @@ def local_model():
 
 
 def show_advice(response):
-    st.write(response.get("customer_intent", ""))
+    ar = response.get("language") == "ar"
+    def label(en, arabic):
+        return arabic if ar else en
+    st.markdown(label("**Painting advice**", "**اقتراحات الدهان**"))
+    if response.get('notice'):
+        st.info(response['notice'])
     if response.get("estimated_paintable_area_m2") is not None:
-        st.write(f"**Estimated paintable walls:** {response['estimated_paintable_area_m2']:.1f} m²")
+        st.write(f"**{label('Estimated paintable walls', 'مساحة الحوائط للدهان')}:** {response['estimated_paintable_area_m2']:.1f} m²")
     if response.get("assumptions"):
-        st.caption("Assumptions: " + "; ".join(response["assumptions"]))
+        st.caption("نفترض أن مساحة الفتحات صفر حتى تحددها." if ar else "Assumptions: " + "; ".join(response["assumptions"]))
     if response.get("missing_information"):
-        st.warning("Missing: " + ", ".join(response["missing_information"]))
+        st.info(label("Room dimensions are needed for an estimate.", "محتاجين أبعاد الأوضة لحساب الكمية."))
     if not response.get("recommended_products"):
-        st.warning("No sourced product match was found for the stated requirements.")
+        st.warning(label("No sourced product match was found for the stated requirements.", "ملقيناش منتج موثّق يطابق طلبك."))
+    for conflict in response.get("conflicts", []):
+        st.warning(conflict)
     for rec in response.get("recommended_products", []):
         with st.container(border=True):
-            st.markdown(f"**{rec['name']}** · {rec['use']} · {rec['finish'] or 'finish unverified'}")
+            use = {'interior': 'داخلي', 'exterior': 'خارجي'}.get(rec['use'], rec['use']) if ar else rec['use']
+            finish = {'silky': 'حريري', 'silk': 'حريري', 'matt': 'مطفي'}.get(rec['finish'], 'غير موثّق') if ar else rec['finish'] or 'finish unverified'
+            st.markdown(f"**{rec['name']}** · {use} · {finish}")
+            if ar and rec['use'] in ('interior', 'exterior'):
+                st.caption('مناسب للاستخدام الداخلي حسب بيانات المنتج.' if rec['use'] == 'interior'
+                           else 'مخصص للاستخدام الخارجي حسب بيانات المنتج.')
             estimate = rec.get("estimate")
             if estimate and "conservative_l" in estimate:
-                st.write(f"Conservative quantity: **{estimate['conservative_l']:.2f} L** · Packages: {estimate['packages']}")
-                st.write(f"Synthetic estimated cost: **{estimate['estimated_cost_egp']:.0f} EGP** · {estimate['budget_status']}")
+                st.write(f"{label('Quantity range', 'الكمية التقريبية')}: **{estimate['optimistic_l']:.2f}–{estimate['conservative_l']:.2f} L**")
+                packages = '، '.join(f'{count} × {float(size):g} L' for size, count in estimate['packages'].items())
+                st.write(f"{label('Packages', 'العبوات')}: {packages} · {estimate['purchased_l']:g} L")
+                status = {'over budget': 'أعلى من الميزانية', 'within budget': 'ضمن الميزانية', 'unknown': 'الميزانية غير محددة'}.get(estimate['budget_status']) if ar else estimate['budget_status']
+                st.write(f"{label('Synthetic estimated cost', 'التكلفة التقديرية التجريبية')}: **{estimate['estimated_cost_egp']:.0f} EGP** · {status}")
+                diff = estimate.get('budget_difference_egp')
+                if diff is not None:
+                    st.caption(f"{label('Budget difference (cost minus budget)', 'فرق التكلفة عن الميزانية')}: {diff:g} EGP")
             elif estimate:
-                st.caption(estimate["note"])
-            st.markdown(f"[Official product source]({rec['source_url']})")
-    if response.get("application_instructions"):
+                st.caption('البيانات اللازمة لحساب الكمية والتكلفة غير موثّقة.' if ar else estimate['note'])
+            st.markdown(f"[{label('Official product source', 'مصدر المنتج الرسمي')}]({rec['source_url']})")
+    if response.get('comparison'):
+        st.table([{'Specification': key, **values} for key, values in response['comparison'].items()])
+    if response.get("application_instructions") and not ar:
         st.write("**Application:** " + response["application_instructions"])
+    elif ar and response.get('application_instructions') == 'roller recommended; brush for corners':
+        st.write('طريقة التطبيق الموصى بها استخدام الرول للحوائط والفرشاة للأركان.')
     if response.get("follow_up_question"):
         st.write(response["follow_up_question"])
-    with st.expander("Retrieved references and structured result"):
+    with st.expander(label("Retrieved references and structured result", "المصادر وتفاصيل النتيجة")):
         for ref in response.get("retrieved_references", []):
             st.markdown(f"- [{ref['title']}]({ref['source']})" if ref["source"].startswith("https://") else f"- {ref['title']}: {ref['source']}")
         st.json(response)
@@ -130,7 +152,10 @@ with tab_catalog:
         except ValueError as exc:
             st.warning(str(exc))
     selection = st.selectbox("Use", ["all", "interior", "exterior"])
+    search = st.text_input("Search products")
     for p in catalog:
+        if search.strip().casefold() not in p['name'].casefold():
+            continue
         if selection != "all" and p["use"] != selection:
             continue
         with st.container(border=True):
