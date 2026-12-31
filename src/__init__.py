@@ -1,0 +1,1 @@
+"""PaintMind AI application modules."""

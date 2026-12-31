@@ -1,0 +1,147 @@
+"""PaintMind AI Streamlit interface."""
+import streamlit as st
+from src.catalog import products, demo_prices
+from src.config import EMBEDDING_MODEL, OLLAMA_MODEL
+from src.memory import new_conversation, reset_conversation
+from src.tools import gross_wall_area, net_wall_area, quantity_range, package_plan, budget_status, compare_products
+
+st.set_page_config(page_title="PaintMind AI", page_icon="🎨", layout="wide")
+
+if "conversation" not in st.session_state:
+    st.session_state.conversation = new_conversation()
+
+@st.cache_resource(show_spinner="Loading multilingual embeddings and building FAISS index…")
+def knowledge_base():
+    from src.rag import build_index
+    return build_index(save=False)
+
+@st.cache_resource(show_spinner="Loading local generation model…")
+def local_model():
+    from src.chains import LocalOllamaLLM
+    return LocalOllamaLLM()
+
+
+def show_advice(response):
+    st.write(response.get("customer_intent", ""))
+    if response.get("estimated_paintable_area_m2") is not None:
+        st.write(f"**Estimated paintable walls:** {response['estimated_paintable_area_m2']:.1f} m²")
+    if response.get("assumptions"):
+        st.caption("Assumptions: " + "; ".join(response["assumptions"]))
+    if response.get("missing_information"):
+        st.warning("Missing: " + ", ".join(response["missing_information"]))
+    if not response.get("recommended_products"):
+        st.warning("No sourced product match was found for the stated requirements.")
+    for rec in response.get("recommended_products", []):
+        with st.container(border=True):
+            st.markdown(f"**{rec['name']}** · {rec['use']} · {rec['finish'] or 'finish unverified'}")
+            estimate = rec.get("estimate")
+            if estimate and "conservative_l" in estimate:
+                st.write(f"Conservative quantity: **{estimate['conservative_l']:.2f} L** · Packages: {estimate['packages']}")
+                st.write(f"Synthetic estimated cost: **{estimate['estimated_cost_egp']:.0f} EGP** · {estimate['budget_status']}")
+            elif estimate:
+                st.caption(estimate["note"])
+            st.markdown(f"[Official product source]({rec['source_url']})")
+    if response.get("application_instructions"):
+        st.write("**Application:** " + response["application_instructions"])
+    if response.get("follow_up_question"):
+        st.write(response["follow_up_question"])
+    with st.expander("Retrieved references and structured result"):
+        for ref in response.get("retrieved_references", []):
+            st.markdown(f"- [{ref['title']}]({ref['source']})" if ref["source"].startswith("https://") else f"- {ref['title']}: {ref['source']}")
+        st.json(response)
+
+st.title("🎨 PaintMind AI")
+st.caption("Intelligent paint store assistant & sales advisor · Mohamed Ahmed Khattab")
+st.info("Educational demonstration. All displayed prices are **synthetic**, not current market quotes or inventory.")
+
+tab_chat, tab_calc, tab_catalog, tab_about = st.tabs(["AI advisor", "Paint calculator", "Product catalog", "About"])
+
+with tab_chat:
+    st.subheader("Ask about your painting project")
+    st.write("The AI advisor uses a local Ollama model and multilingual FAISS embeddings. Install Ollama and pull the model before chatting. The calculator and catalog work independently.")
+    st.caption(f"Generation: Ollama {OLLAMA_MODEL} · Embeddings: {EMBEDDING_MODEL}")
+    if st.button("Reset conversation"):
+        reset_conversation(st.session_state.conversation)
+        st.rerun()
+    for item in st.session_state.conversation["history"]:
+        with st.chat_message(item["role"]):
+            if item["role"] == "assistant":
+                import json
+                try:
+                    response = json.loads(item["content"])
+                    show_advice(response)
+                except (ValueError, TypeError):
+                    st.write(item["content"])
+            else:
+                st.write(item["content"])
+    question = st.chat_input("Example: My 4 × 5 m bedroom has 3 m walls. Washable paint, 3000 EGP budget.", submit_mode="disable")
+    if question:
+        try:
+            from src.chains import respond
+            result = respond(question, st.session_state.conversation, knowledge_base(), local_model())
+            st.rerun()
+        except Exception as exc:
+            st.error(f"AI advisor could not complete the request: {exc}")
+
+with tab_calc:
+    st.subheader("Wall paint and cost calculator")
+    st.caption("Rectangular room; metres. Enter total measured doors/windows area in m². Default 0 means no openings were supplied.")
+    a, b, c = st.columns(3)
+    length = a.number_input("Length (m)", min_value=0.01, value=4.0)
+    width = b.number_input("Width (m)", min_value=0.01, value=5.0)
+    height = c.number_input("Wall height (m)", min_value=0.01, value=3.0)
+    a, b, c = st.columns(3)
+    openings = a.number_input("Doors/windows area (m²)", min_value=0.0, value=0.0)
+    coats = b.number_input("Coats", min_value=1, step=1, value=2)
+    budget = c.number_input("Budget (EGP)", min_value=0.0, value=3000.0)
+    if st.button("Calculate", type="primary"):
+        try:
+            gross = gross_wall_area(length, width, height)
+            net = net_wall_area(gross, openings)
+            quantity = quantity_range(net, coats, 7.6, 12.7)
+            prices = {float(p["package_l"]): float(p["price_egp"]) for p in demo_prices() if p["product_id"] == "JOT-WON"}
+            plan = package_plan(quantity["conservative_l"], [1, 3, 10], prices)
+            x, y, z = st.columns(3)
+            x.metric("Gross walls", f"{gross:.1f} m²")
+            y.metric("Net walls", f"{net:.1f} m²")
+            z.metric("Conservative quantity", f"{quantity['conservative_l']:.2f} L")
+            st.write(f"**Optimistic quantity:** {quantity['optimistic_l']:.2f} L")
+            st.write(f"**Wonderwall package plan:** {plan['packages']} · {plan['purchased_l']:.1f} L purchased")
+            st.write(f"**Synthetic estimated cost:** {plan['estimated_cost_egp']:.0f} EGP · {budget_status(plan['estimated_cost_egp'], budget)}")
+            st.caption("Based on the verified theoretical Wonderwall 7.6–12.7 m²/L range and Egypt 1/3/10 L packages. Actual coverage varies; primer and labor are excluded.")
+            st.markdown("[Fenomastic Wonderwall technical sheet](https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf)")
+        except ValueError as exc:
+            st.error(str(exc))
+
+with tab_catalog:
+    st.subheader("Verified product catalog")
+    st.caption("Unknown specifications are blank. Source links lead to the manufacturer's pages.")
+    catalog = products()
+    with st.expander("Compare two products"):
+        left, right = st.columns(2)
+        first_name = left.selectbox("First product", [p["name"] for p in catalog], index=0)
+        second_name = right.selectbox("Second product", [p["name"] for p in catalog], index=1)
+        first = next(p for p in catalog if p["name"] == first_name)
+        second = next(p for p in catalog if p["name"] == second_name)
+        try:
+            comparison = compare_products(first, second)
+            st.table([{"Specification": key.replace("_", " "), **values}
+                      for key, values in comparison.items()])
+        except ValueError as exc:
+            st.warning(str(exc))
+    selection = st.selectbox("Use", ["all", "interior", "exterior"])
+    for p in catalog:
+        if selection != "all" and p["use"] != selection:
+            continue
+        with st.container(border=True):
+            st.markdown(f"### {p['name']}")
+            st.write(f"{p['manufacturer']} · {p['use']} · {p['finish'] or 'finish unverified'}")
+            st.write(f"Surfaces: {p['surfaces']}")
+            if p["product_id"] == "JOT-WON":
+                st.write("Coverage: 7.6–12.7 m²/L per coat; 2 coats; Egypt packages: 1, 3, 10 L")
+            st.markdown(f"[Official source]({p['source_url']}) · {p['verification']}")
+
+with tab_about:
+    st.subheader("How it works")
+    st.write("Catalog records → 500-character overlapping chunks → multilingual Hugging Face embeddings → FAISS similarity search → two local prompt chains → validated structured output. Python tools calculate wall area, paint quantity, packages, and cost.")
+    st.write("The assistant asks for missing dimensions, preserves context within this browser session, and displays source links. No sales or orders are processed.")

@@ -1,0 +1,6 @@
+{
+  "sample_size": 30,
+  "hits": 30,
+  "hit_at_3": 1.0,
+  "note": "FAISS candidate search plus lexical reranking on 30 authored labels; no LLM calls"
+}

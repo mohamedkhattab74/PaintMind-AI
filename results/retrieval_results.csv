@@ -1,0 +1,31 @@
+category,question,expected_product_id,retrieved_ids,hit_at_3
+interior,washable silky paint for a busy children's room,JOT-WON,JOT-WON;;JOT-ETER,1
+interior,What is Fenomastic Wonderwall's coverage per litre?,JOT-WON,JOT-WON;;JOT-CLM,1
+interior,Which paint has a luxurious silky finish and is washable?,JOT-WON,JOT-WON;JOT-MPC;JOT-JMAT,1
+interior,Does Wonderwall need a primer?,JOT-WON,JOT-WON;;,1
+interior,What are Wonderwall Egypt package sizes?,JOT-WON,;JOT-WON;JOT-JMAT,1
+interior,Premium matt paint with anti-bacterial properties,JOT-MPC,JOT-MPC;JOT-JMAT;JOT-CLM,1
+interior,Majestic Pure Color washable matt finish,JOT-MPC,JOT-MPC;JOT-WON;JOT-JMAT,1
+interior,What surfaces can Majestic Pure Color coat?,JOT-MPC,JOT-MPC;;JOT-WON,1
+exterior,Jotashield Matt for concrete exterior wall,JOT-JMAT,JOT-JMAT;JOT-CLM;JOT-CX,1
+exterior,Exterior matt paint with low dirt pickup,JOT-JMAT,JOT-JMAT;JOT-CLM;JOT-CX,1
+exterior,Which Jotashield product has anti-carbonation protection and matt finish?,JOT-JMAT,JOT-JMAT;JOT-CX;JOT-CLM,1
+exterior,Jotashield Eterna silk finish anti dust,JOT-ETER,JOT-ETER;JOT-JMAT;JOT-CLM,1
+exterior,Which exterior product has 8.5 sq/m listed coverage?,JOT-ETER,JOT-ETER;JOT-CLM;JOT-JMAT,1
+exterior,Jotashield Eterna washable outside walls,JOT-ETER,JOT-ETER;JOT-JMAT;JOT-CLM,1
+exterior,ColourLast Matt has 6 hour drying time,JOT-CLM,JOT-CLM;JOT-WON;,1
+exterior,Which exterior paint has 8.25 sq/m displayed coverage?,JOT-CLM,JOT-CLM;JOT-ETER;JOT-CX,1
+exterior,ColourLast Matt UV protected colors,JOT-CLM,JOT-CLM;JOT-JMAT;JOT-MPC,1
+exterior,ColourXtreme advanced acrylic binder,JOT-CX,JOT-CX;JOT-CLM;JOT-WON,1
+exterior,Which exterior paint reduces surface temperature?,JOT-CX,JOT-CX;;JOT-JMAT,1
+exterior,Jotashield ColourXtreme concrete protection,JOT-CX,JOT-CX;JOT-CLM;JOT-ETER,1
+arabic,دهان فينوماستك وندروول قابل للغسيل,JOT-WON,JOT-WON;JOT-MPC;JOT-ETER,1
+arabic,مات جيستيك بيور كولور للحوائط الداخلية,JOT-MPC,JOT-CLM;JOT-MPC;JOT-CX,1
+arabic,جوتاشيلد مات للحوائط الخارجية,JOT-JMAT,JOT-CLM;JOT-JMAT;JOT-ETER,1
+arabic,جوتاشيلد اترنا خارجي حريري,JOT-ETER,JOT-ETER;JOT-CLM;JOT-CX,1
+arabic,جوتاشيلد كولور لاست مات,JOT-CLM,JOT-CLM;JOT-JMAT;JOT-CX,1
+arabic,جوتاشيلد كولور اكستريم,JOT-CX,JOT-CX;JOT-CLM;JOT-ETER,1
+comparison,Compare Fenomastic Wonderwall and Majestic Pure Color,JOT-WON,JOT-WON;JOT-MPC;,1
+calculation,How many litres of Wonderwall do I need for 54 square metres?,JOT-WON,JOT-WON;;,1
+cost,Price example for Wonderwall 10 litre package,JOT-WON,JOT-WON;;JOT-CLM,1
+primer,What primer is recommended for Fenomastic Wonderwall?,JOT-WON,JOT-WON;;,1
