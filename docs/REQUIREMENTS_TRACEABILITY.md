@@ -5,7 +5,7 @@
 | Course README: participant/project/overview/features | `README.md` | README | Review |
 | Course README: technologies/install/usage | `README.md`, `requirements.txt`, `.env.example` | README commands | Clean install |
 | Course README: demo/results/future improvements/license | `README.md`, `assets/screenshots`, `results`, `LICENSE` | README | Link review |
-| RAG lab: chunking, embeddings, FAISS, retrieval | `src/rag.py` | Notebook retrieval cells | `tests/test_rag.py`, evaluation script |
+| RAG lab: chunking, embeddings, FAISS, retrieval | `src/rag.py` | Notebook retrieval cells | `evaluate.py`, `results/retrieval_results.csv` |
 | Chaining lab: `PromptTemplate` | `src/chains.py`, `src/prompts.py` | Notebook | Mocked tests |
 | Parser labs: `StructuredOutputParser` | `src/schemas.py` | Notebook | Parser tests |
 | PaintMind brief: verified catalog and provenance | `data/products.csv`, `data/source_manifest.csv`, `docs/DATA_SOURCES.md` | Catalog UI | Dataset checks |

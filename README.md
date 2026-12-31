@@ -83,7 +83,11 @@ On macOS/Linux, use `python3.11 -m venv .venv` and `uv pip install --python .ven
 
 For the notebook, start Jupyter from the repository root. The optional live model cell is disabled by default; turn `RUN_LIVE_MODEL` on to run end-to-end examples with Ollama running. The checked-in notebook contains actual execution outputs for the remaining cells.
 
-## Example customer requests
+## Usage
+
+Open the Streamlit URL printed in the terminal. Use the advisor to enter a customer request, inspect the source links and continue with a follow-up. Reset the conversation before starting a new customer. The catalog, comparison and calculator views work without a generation model. The calculator uses the selected product's verified coverage and package data where available.
+
+### Example customer requests
 
 - “My bedroom is 4 × 5 metres and the walls are 3 metres high. I want washable paint and my budget is 3000 EGP.”
 - “Compare Fenomastic Wonderwall and Majestic Pure Color.”
