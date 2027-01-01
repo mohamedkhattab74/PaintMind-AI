@@ -24,9 +24,19 @@ Paint customers often know room dimensions and desired finish but lack a reliabl
 
 ## V1.1 stability branch
 
-This branch fixes product name matching, explicit zero openings, Arabic numbers, conversation updates and source rendering. The submitted `v1.0.0` tag remains unchanged. See the [stability report](docs/V1_1_STABILITY_REPORT.md) for the audit and live test results.
+This branch fixes product name matching, explicit zero openings, Arabic numbers, conversation updates and source rendering. The second stability pass adds field-level edits, read-only answers and multi-turn checks. The submitted `v1.0.0` tag remains unchanged. See the [stability report](docs/V1_1_STABILITY_REPORT.md) for the audit and live test results.
 
 With Ollama running and the environment installed, use `.venv\Scripts\python.exe evaluate_stability.py` to run the live regression suite. It records each attempt in `results/v1_1_live.json`. Use `.venv\Scripts\python.exe trace_stability.py` to record the two original prompts through the pipeline.
+
+For the second-pass live checks, run the following commands. Each output directory must be new so earlier attempts remain available.
+
+```powershell
+.venv\Scripts\python.exe evaluate_conversations.py --split development --output-dir results/local_run
+.venv\Scripts\python.exe evaluate_conversations.py --split reliability --output-dir results/local_run
+.venv\Scripts\python.exe evaluate_conversations.py --split heldout --output-dir results/local_run
+```
+
+The reliability split repeats the six-turn Arabic conversation three times in fresh sessions. The held-out split is reserved for evaluation. The JSON files record the expected and actual state and response after every turn. These checks require the local Ollama model and the multilingual embedding model described below.
 
 ## Features
 

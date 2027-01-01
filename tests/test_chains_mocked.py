@@ -19,7 +19,7 @@ ANSWER = '{"customer_intent":"Paint a bedroom","recommendation_reasons":["invent
 
 def test_mocked_chain_uses_tools_and_discards_unsourced_prose():
     state = new_conversation()
-    result = respond("4 x 5 room, 3m high", state, FakeStore(), FakeListLLM(responses=[EXTRACT, ANSWER]))
+    result = respond("4 x 5 room, 3m high, budget 3000 EGP", state, FakeStore(), FakeListLLM(responses=[EXTRACT, ANSWER]))
     assert result["estimated_paintable_area_m2"] == 54
     assert result["recommended_products"][0]["estimate"]["estimated_cost_egp"] == 4250
     assert result["recommended_products"][0]["estimate"]["budget_status"] == "over budget"
@@ -36,8 +36,8 @@ def test_invalid_mocked_extraction_fails_clearly():
 def test_mocked_follow_up_remembers_dimensions():
     second = '{"intent":"recommend","length_m":null,"width_m":null,"height_m":null,"openings_m2":3,"budget_egp":null,"use":null,"finish":null,"color":null,"washable":null,"coats":null,"product_names":[]}'
     state = new_conversation()
-    llm = FakeListLLM(responses=[EXTRACT, ANSWER, second, ANSWER])
-    respond("Room is 4 by 5 by 3", state, FakeStore(), llm)
+    llm = FakeListLLM(responses=[EXTRACT, second])
+    respond("Room is 4 by 5 by 3, budget 3000 EGP", state, FakeStore(), llm)
     follow_up = respond("Openings total 3 square metres", state, FakeStore(), llm)
     assert follow_up["estimated_paintable_area_m2"] == 51
     assert follow_up["requirements"]["budget_egp"] == 3000

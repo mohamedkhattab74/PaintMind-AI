@@ -14,6 +14,7 @@ from .tools import (gross_wall_area, net_wall_area, quantity_range,
 from .rag import retrieve
 from .config import GENERATION_MODEL, OLLAMA_MODEL, OLLAMA_ENDPOINT
 from .normalization import explicit_facts, merge_facts, normalize
+from .conversation import ClarificationNeeded, explicit_updates, read_only_kind, state_answer, budget_message
 import re
 
 
@@ -128,22 +129,58 @@ def respond(question, state, store, llm, trace=None):
     history = [item for item in state["history"][-6:] if item["role"] == "user"]
     try:
         raw = extraction_chain.predict(history=json.dumps(history, ensure_ascii=False), question=question)
-        current = validate_extraction(explicit_facts(question, parse_extraction(raw)))
+        parsed = parse_extraction(raw)
+        # The model classifies the turn, but customer values come from explicit edits.
+        parsed.update({key: None for key in ('length_m', 'width_m', 'height_m', 'openings_m2', 'budget_egp', 'coats')})
+        current = validate_extraction(explicit_facts(question, parsed))
         if trace is not None:
             trace.update(raw_extraction=raw, normalized_extraction=dict(current))
     except Exception as exc:
         raise ValueError(f"Could not parse customer requirements: {exc}") from exc
-    previous = state["requirements"]
-    if previous and current['intent'] == 'question' and current.get('coats') is not None:
+    previous = dict(state['requirements'])
+    previous.pop('intent', None)
+    kind = read_only_kind(question)
+    if kind and re.search(r'\b(calculate|estimate|compute)\b|احسب', normalize(question)):
+        kind = None
+    if kind:
+        ar = is_arabic(question)
+        message = state_answer(state, kind, ar)
+        if kind == 'budget':
+            named = previous.get('product_names') or []
+            product = next((p for p in products() if p['name'] in named), None)
+            if product and all(previous.get(k) is not None for k in ('length_m', 'width_m', 'height_m')):
+                area = net_wall_area(gross_wall_area(previous['length_m'], previous['width_m'], previous['height_m']), previous.get('openings_m2', 0))
+                message = budget_message(_estimate(product, previous, area), ar)
+        result = {'customer_intent': 'question', 'language': 'ar' if ar else 'en', 'message': message,
+                  'requirements': dict(state['requirements']), 'recommended_products': [],
+                  'retrieved_references': [], 'read_only': True, 'follow_up_question': None}
+        remember(state, 'user', question)
+        remember(state, 'assistant', json.dumps(result, ensure_ascii=False))
+        if trace is not None:
+            trace.update(read_only=True, requirements=result['requirements'])
+        return result
+    try:
+        updates = explicit_updates(question, previous)
+    except ClarificationNeeded:
+        ar = is_arabic(question)
+        result = {'customer_intent': 'question', 'language': 'ar' if ar else 'en',
+                  'message': ('ممكن تحدد القيمة الجديدة والبيان اللي عايز تغيره؟' if ar else
+                              'Which field should change, and what is its new value?'),
+                  'requirements': dict(state['requirements']), 'recommended_products': [],
+                  'retrieved_references': [], 'read_only': True, 'follow_up_question': None}
+        remember(state, 'user', question)
+        remember(state, 'assistant', json.dumps(result, ensure_ascii=False))
+        return result
+    # Preserve an explicitly named unknown product so it cannot match unrelated records.
+    if not updates.get('product_names') and current.get('product_names'):
+        updates['product_names'] = current['product_names']
+    requirements = {**previous, **updates}
+    if updates and (any(k in updates for k in ('length_m', 'width_m', 'height_m', 'coats', 'budget_egp', 'openings_m2'))):
         current['intent'] = 'calculate'
-    requirements = merge_facts(previous, current, question)
-    latest = normalize(question)
-    if (current.get('length_m') and current.get('width_m') and current.get('height_m')
-            and re.search(r'\d\s*(?:by|x|×|في)\s*\d', latest)
-            and re.search(r'height|high|ارتفاع|عالي', latest) and not current.get('product_names')):
-        requirements.pop('product_names', None)
-    # Optional fields absent from this turn must not replace earlier facts with guesses.
-    requirements["intent"] = current["intent"]
+    elif re.search(r'\bcompare\b|قارن|مقارنة', normalize(question)):
+        current['intent'] = 'compare'
+    elif updates.get('product_names') and re.search(r'\b(select|switch|use|choose|recommend)\b|اختار|استخدم|خلي|رشح', normalize(question)):
+        current['intent'] = 'recommend'
     needs_area = current['intent'] in ('calculate', 'recommend')
     missing = [key for key in ("length_m", "width_m", "height_m") if requirements.get(key) is None] if needs_area else []
     assumptions = []
@@ -187,18 +224,8 @@ def respond(question, state, store, llm, trace=None):
                    "missing": missing, "assumptions": assumptions}
     if trace is not None:
         trace['calculations'] = calculation
-    try:
-        raw_answer = answer_chain.predict(question=question,
-            requirements=json.dumps(requirements, ensure_ascii=False), context=context,
-            calculations=json.dumps(calculation, ensure_ascii=False))
-        if trace is not None:
-            trace['raw_answer'] = raw_answer
-        prose = validate_answer(ANSWER_PARSER.parse(raw_answer))
-    except Exception:
-        # The verified calculation remains usable if optional prose fails validation.
-        prose = {}
-    # Factual output and follow-ups come from validated facts and Python tools.
-    # Model prose is parsed for the trace but never used as product data.
+    # Render facts and explanations from validated state and deterministic tools.
+    # A second model call previously generated prose that was discarded.
     reasons = [f"{p['name']}: verified {p['use']} use"
                + (f", {p['finish']} finish" if p['finish'] else "")
                + (", washable" if p['washable'] == 'yes' else "")
@@ -218,8 +245,45 @@ def respond(question, state, store, llm, trace=None):
         result['notice'] = ('مدة الضمان غير موثّقة في بياناتنا. راجع الشركة المصنعة.' if is_arabic(question)
                             else 'Warranty information is not verified in this catalog. Check with the manufacturer.')
         result['follow_up_question'] = None
-    if current["intent"] == "compare" and len(candidates) >= 2:
-        result["comparison"] = compare_products(candidates[0], candidates[1])
+    if current['intent'] == 'question' and not any(k in updates for k in ('length_m', 'width_m', 'height_m', 'coats', 'budget_egp', 'openings_m2')):
+        ar = is_arabic(question)
+        result['read_only'] = True
+        result['message'] = result.get('notice') or ('مفيش إجابة موثّقة للسؤال ده في الكتالوج.' if ar
+                                                      else 'The catalog does not contain a verified answer to that question.')
+        if re.search(r'coverage|تغطية|يغطي', question, re.I) and candidates:
+            p = candidates[0]
+            if p['coverage_min_m2_per_l'] and p['coverage_max_m2_per_l']:
+                result['message'] = f"{p['name']}: {p['coverage_min_m2_per_l']}–{p['coverage_max_m2_per_l']} m²/L."
+        result['recommended_products'] = []
+        result['application_instructions'] = None
+        result['follow_up_question'] = None
+        # Questions about catalog facts do not change the room or selection.
+        requirements = dict(state['requirements'])
+        result['requirements'] = requirements
+        remember(state, 'user', question)
+        remember(state, 'assistant', json.dumps(result, ensure_ascii=False))
+        return result
+    elif recommendations and area is not None:
+        ar = is_arabic(question)
+        estimate = recommendations[0].get('estimate') or {}
+        if 'conservative_l' in estimate:
+            result['message'] = (f"مساحة الحوائط {area:g} م². الكمية من {estimate['optimistic_l']:.2f} إلى {estimate['conservative_l']:.2f} لتر. "
+                                 if ar else f"Wall area is {area:g} m². The estimate is {estimate['optimistic_l']:.2f}–{estimate['conservative_l']:.2f} L. ")
+            result['message'] += budget_message(estimate, ar)
+    if current["intent"] == "compare" and not any(k in updates for k in ('length_m', 'width_m', 'height_m', 'coats', 'budget_egp', 'openings_m2')):
+        if len(candidates) >= 2:
+            first, second = candidates[:2]
+            result['comparison'] = compare_products(first, second)
+            result['message'] = (f"{first['name']} و{second['name']}: المقارنة حسب بيانات الكتالوج." if is_arabic(question)
+                                 else f"Comparing {first['name']} and {second['name']} using catalog specifications.")
+        else:
+            result['message'] = ('محتاج اسمين موثّقين للمقارنة.' if is_arabic(question)
+                                 else 'Please name two verified catalog products to compare.')
+        result.update(read_only=True, requirements=dict(state['requirements']), recommended_products=[],
+                      application_instructions=None, follow_up_question=None)
+        remember(state, 'user', question)
+        remember(state, 'assistant', json.dumps(result, ensure_ascii=False))
+        return result
     state["requirements"] = requirements
     remember(state, "user", question)
     remember(state, "assistant", json.dumps(result, ensure_ascii=False))

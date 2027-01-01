@@ -104,7 +104,7 @@ def test_arabic_memory_keeps_product_and_calculates_after_coat_question():
     state = new_conversation()
     stale = EXTRACT.replace('"product_names":[]', '"product_names":[]')
     question = stale.replace('"intent":"recommend"', '"intent":"question"')
-    model = FakeListLLM(responses=[stale, ANSWER, stale, ANSWER, question, ANSWER])
+    model = FakeListLLM(responses=[stale, stale, question])
     respond('أوضة ٤ في ٥ متر وارتفاع الحوائط ٣ متر، مفيش فتحات، وشين فينوماستك وندروول، الميزانية ٣٠٠٠ جنيه', state, FakeStore(), model)
     updated = respond('زود الميزانية ٥٠٠٠ جنيه', state, FakeStore(), model)
     assert updated['requirements']['product_names'] == ['Fenomastic Wonderwall']

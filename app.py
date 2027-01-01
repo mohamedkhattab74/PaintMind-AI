@@ -25,6 +25,15 @@ def show_advice(response):
     ar = response.get("language") == "ar"
     def label(en, arabic):
         return arabic if ar else en
+    if response.get('message'):
+        st.write(response['message'])
+    if response.get('read_only'):
+        if response.get('comparison'):
+            st.table([{'Specification': key, **values} for key, values in response['comparison'].items()])
+        for ref in response.get('retrieved_references', []):
+            if ref.get('title') and (ref.get('source') or '').startswith('https://'):
+                st.markdown(f"[{ref['title']}]({ref['source']})")
+        return
     st.markdown(label("**Painting advice**", "**اقتراحات الدهان**"))
     if response.get('notice'):
         st.info(response['notice'])
@@ -48,14 +57,20 @@ def show_advice(response):
                            else 'مخصص للاستخدام الخارجي حسب بيانات المنتج.')
             estimate = rec.get("estimate")
             if estimate and "conservative_l" in estimate:
-                st.write(f"{label('Quantity range', 'الكمية التقريبية')}: **{estimate['optimistic_l']:.2f}–{estimate['conservative_l']:.2f} L**")
+                if ar:
+                    st.write(f"الكمية التقريبية من **{estimate['optimistic_l']:.2f}** إلى **{estimate['conservative_l']:.2f}** لتر")
+                else:
+                    st.write(f"Quantity range: **{estimate['optimistic_l']:.2f}–{estimate['conservative_l']:.2f} L**")
                 packages = '، '.join(f'{count} × {float(size):g} L' for size, count in estimate['packages'].items())
                 st.write(f"{label('Packages', 'العبوات')}: {packages} · {estimate['purchased_l']:g} L")
                 status = {'over budget': 'أعلى من الميزانية', 'within budget': 'ضمن الميزانية', 'unknown': 'الميزانية غير محددة'}.get(estimate['budget_status']) if ar else estimate['budget_status']
                 st.write(f"{label('Synthetic estimated cost', 'التكلفة التقديرية التجريبية')}: **{estimate['estimated_cost_egp']:.0f} EGP** · {status}")
                 diff = estimate.get('budget_difference_egp')
                 if diff is not None:
-                    st.caption(f"{label('Budget difference (cost minus budget)', 'فرق التكلفة عن الميزانية')}: {diff:g} EGP")
+                    if diff > 0:
+                        st.caption(f"{label('Over budget by', 'الزيادة عن الميزانية')}: {diff:g} EGP")
+                    else:
+                        st.caption(f"{label('Budget remaining', 'المتبقي من الميزانية')}: {abs(diff):g} EGP")
             elif estimate:
                 st.caption('البيانات اللازمة لحساب الكمية والتكلفة غير موثّقة.' if ar else estimate['note'])
             st.markdown(f"[{label('Official product source', 'مصدر المنتج الرسمي')}]({rec['source_url']})")
@@ -69,7 +84,10 @@ def show_advice(response):
         st.write(response["follow_up_question"])
     with st.expander(label("Retrieved references and structured result", "المصادر وتفاصيل النتيجة")):
         for ref in response.get("retrieved_references", []):
-            st.markdown(f"- [{ref['title']}]({ref['source']})" if ref["source"].startswith("https://") else f"- {ref['title']}: {ref['source']}")
+            title, source = ref.get('title'), ref.get('source')
+            if not title or not source:
+                continue
+            st.markdown(f"- [{title}]({source})" if source.startswith("https://") else f"- {title}: {source}")
         st.json(response)
 
 st.title("🎨 PaintMind AI")
