@@ -1,5 +1,54 @@
 # PaintMind AI V1.1 stability report
 
+## Second stability pass
+
+The second pass keeps the existing catalog, prices, model and retrieval architecture. It separates explicit changes in the current message from stored requirements. Numeric values are parsed from the customer's text and validated before being committed. Informational state questions and comparisons leave the requirements unchanged. Ambiguous edits request clarification.
+
+The previous implementation merged model-extracted values when a field's keyword appeared in the message. A reference to the old height could therefore authorize a guessed height, while replacement wording could fail to update length and width. Coat follow-ups could be classified as questions without applying the new count. A state question could enter the recommendation path. The interface also exposed signed budget differences and mixed Arabic and English units.
+
+The [previous-revision capture](../results/conversations_before_second_pass.json) runs the original sequence against commit `72b94d0` with the local model. It records the actual responses and extraction traces. Model output can differ from the manual failure report. The [final reliability traces](../results/stability_confirmed/conversations_reliability.json) record the expected and actual canonical state and result after each turn in three fresh sessions.
+
+### Expected canonical state by turn
+
+All turns retain zero opening area, interior use and Fenomastic Wonderwall. The remaining fields are shown below.
+
+| Turn | Length × width × height | Coats | Budget EGP | Wall area |
+| --- | --- | --- | --- | --- |
+| 1 | 4 × 5 × 3 m | 2 | 3000 | 54 m² |
+| 2 | 4 × 5 × 3 m | 2 | 5000 | 54 m² |
+| 3 | 4 × 5 × 3 m | 1 | 5000 | 54 m² |
+| 4 | 4 × 5 × 3 m | 1 | 5000 | 54 m² |
+| 5 | 6 × 4 × 3 m | 1 | 5000 | 60 m² |
+| 6 | 6 × 4 × 3 m | 1 | 5000 | 60 m², read only |
+
+The final estimate is 4.72–7.89 L, with 8 L purchased for a synthetic 2500 EGP. The remaining budget is 2500 EGP. The Streamlit browser session reproduced all six turns, displayed the official product link, and returned no saved room details after reset. Evidence is available in the [calculation capture](../assets/screenshots/v1-1-second-pass.jpg) and [state answer capture](../assets/screenshots/v1-1-state-answer.jpg).
+
+The actual previous-revision capture reproduced the failure at turn 3, retaining two coats. Turn 4 corrected the count. Turn 5 retained 4 × 5 m and changed the height to 2.5 m, producing 45 m². Turn 6 retained those dimensions and returned a product card despite classifying the request as a question. The final traces can be compared turn by turn with that capture.
+
+### Verification results
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Automated tests | 81 passed, 2 dependency deprecation warnings | `python -m pytest -q` |
+| Development | 66/66 turns across 21 conversations | [Final development run](../results/stability_confirmed/conversations_development.json) |
+| Held out | 15/15 turns across 5 conversations | [Final held-out run](../results/stability_confirmed/conversations_heldout.json) |
+| Repeated original | 18/18 turns across 3 fresh sessions | [Final reliability run](../results/stability_confirmed/conversations_reliability.json) |
+| Product explanation | Passed a two-turn live check | [Explanation trace](../results/explanation_live.json) |
+
+The final runs used the local Ollama `qwen3:4b-q4_K_M` model with temperature zero and thinking disabled. The multilingual embedding model built the FAISS index from the existing catalog and guides. The evaluator checks canonical state after every turn, read-only behavior, displayed state answers, area and supported estimates against independent arithmetic. No held-out examples were used to adjust the implementation.
+
+An earlier development run passed 66/66 and an earlier reliability run passed 18/18. Their records remain in [development](../results/conversations_development.json) and [reliability](../results/conversations_reliability.json). A later full run passed 66/66 development, 18/18 reliability and 15/15 held-out turns before the product-explanation response was added. Its records remain in [the earlier development run](../results/stability_final/conversations_development.json), [reliability run](../results/stability_final/conversations_reliability.json) and [held-out run](../results/stability_final/conversations_heldout.json). Three intervening launches were interrupted before saving a complete first conversation during refinements. The final runs above used the frozen implementation. The held-out set was evaluated twice and was not used to tune the implementation. The previous-revision capture is retained even where it failed.
+
+### Scope and limitations
+
+The implementation uses deterministic language patterns alongside model intent classification. Unrecognized wording can require clarification, and malformed model JSON can still interrupt a response. Comparison and state queries preserve the stored requirements. Only Wonderwall has enough verified coverage and package data for a full estimate. Prices are synthetic and exclude labor and primer. The small authored evaluations and three repeated sessions do not establish general reliability.
+
+The security review scanned the repository for common credential patterns, private keys and local user paths. No matches were found. The local `.env`, virtual environment and cache are excluded from version control. No catalog expansion or new agent was added.
+
+The final implementation commit is `fe4425dcf2b330650f5894a924c403569e893929`. The final report commit can be identified with `git log -1 --format=%H -- docs/V1_1_STABILITY_REPORT.md`. The final branch head can be checked with `git rev-parse HEAD`. A commit cannot contain its own hash. The final publication preserves `main` and the `v1.0.0` tag at `75460d22d1c8fffd91f2f7b3f4e1f51fbd4f14d5`.
+
+### Earlier V1.1 pass
+
 ## Scope and preservation
 
 The stability branch starts from the submitted `v1.0.0` commit. The product records, prices, model provider and core FAISS and LangChain architecture remain in place. No agent, fine-tuning or new products were added.

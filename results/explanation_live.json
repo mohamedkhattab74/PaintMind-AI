@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "turns": [
+    {
+      "question": "Calculate two coats for a 4 by 5 room, 3 metres high, no openings, Wonderwall, budget 3000 EGP.",
+      "before": {},
+      "after": {
+        "length_m": 4.0,
+        "width_m": 5.0,
+        "height_m": 3.0,
+        "budget_egp": 3000.0,
+        "openings_m2": 0,
+        "coats": 2,
+        "product_names": [
+          "Fenomastic Wonderwall"
+        ],
+        "use": "interior"
+      },
+      "result": {
+        "customer_intent": "calculate",
+        "language": "en",
+        "recommendation_reasons": [
+          "Fenomastic Wonderwall: verified interior use, silky finish, washable"
+        ],
+        "application_instructions": "roller recommended; brush for corners",
+        "follow_up_question": null,
+        "requirements": {
+          "length_m": 4.0,
+          "width_m": 5.0,
+          "height_m": 3.0,
+          "budget_egp": 3000.0,
+          "openings_m2": 0,
+          "coats": 2,
+          "product_names": [
+            "Fenomastic Wonderwall"
+          ],
+          "use": "interior"
+        },
+        "missing_information": [],
+        "recommended_products": [
+          {
+            "product_id": "JOT-WON",
+            "name": "Fenomastic Wonderwall",
+            "use": "interior",
+            "finish": "silky",
+            "source_url": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+            "estimate": {
+              "optimistic_l": 8.503937007874017,
+              "conservative_l": 14.210526315789474,
+              "packages": {
+                "1.0": 2,
+                "3.0": 1,
+                "10.0": 1
+              },
+              "purchased_l": 15.0,
+              "surplus_l": 0.7894736842105257,
+              "estimated_cost_egp": 4250.0,
+              "price_type": "synthetic demonstration price",
+              "budget_status": "over budget",
+              "budget_difference_egp": 1250.0,
+              "coats": 2
+            }
+          }
+        ],
+        "estimated_paintable_area_m2": 54.0,
+        "assumptions": [],
+        "conflicts": [],
+        "retrieved_references": [
+          {
+            "title": "Technical Data Sheet - Fenomastic Wonderwall",
+            "source": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+            "section": "pp. 1-3; 2023-06-06"
+          },
+          {
+            "title": "Jotashield Eterna - Egypt",
+            "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna",
+            "section": "Discover; product details"
+          },
+          {
+            "title": "Jotashield ColourLast Matt - Egypt",
+            "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-colourlast-matt",
+            "section": "Discover; product details"
+          },
+          {
+            "title": "Majestic Pure Color - Egypt",
+            "source": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+            "section": "About; Technical details; Key features"
+          },
+          {
+            "title": "painting_guide.md",
+            "source": "data/painting_guide.md",
+            "section": null
+          },
+          {
+            "title": "faq.md",
+            "source": "data/faq.md",
+            "section": null
+          }
+        ],
+        "message": "Wall area is 54 m². The estimate is 8.50–14.21 L. Synthetic estimated cost is 4250 EGP. Over budget by 1250 EGP."
+      }
+    },
+    {
+      "question": "Why recommend this paint?",
+      "before": {
+        "length_m": 4.0,
+        "width_m": 5.0,
+        "height_m": 3.0,
+        "budget_egp": 3000.0,
+        "openings_m2": 0,
+        "coats": 2,
+        "product_names": [
+          "Fenomastic Wonderwall"
+        ],
+        "use": "interior"
+      },
+      "after": {
+        "length_m": 4.0,
+        "width_m": 5.0,
+        "height_m": 3.0,
+        "budget_egp": 3000.0,
+        "openings_m2": 0,
+        "coats": 2,
+        "product_names": [
+          "Fenomastic Wonderwall"
+        ],
+        "use": "interior"
+      },
+      "result": {
+        "customer_intent": "question",
+        "language": "en",
+        "recommendation_reasons": [
+          "Fenomastic Wonderwall: verified interior use, silky finish, washable"
+        ],
+        "application_instructions": null,
+        "follow_up_question": null,
+        "requirements": {
+          "length_m": 4.0,
+          "width_m": 5.0,
+          "height_m": 3.0,
+          "budget_egp": 3000.0,
+          "openings_m2": 0,
+          "coats": 2,
+          "product_names": [
+            "Fenomastic Wonderwall"
+          ],
+          "use": "interior"
+        },
+        "missing_information": [],
+        "recommended_products": [],
+        "estimated_paintable_area_m2": null,
+        "assumptions": [],
+        "conflicts": [],
+        "retrieved_references": [
+          {
+            "title": "Technical Data Sheet - Fenomastic Wonderwall",
+            "source": "https://www.jotun.com/Datasheets/Download?url=%2FTDS%2FTDS__35262__Fenomastic+Wonderwall__Euk__GB.pdf",
+            "section": "pp. 1-3; 2023-06-06"
+          },
+          {
+            "title": "Jotashield Eterna - Egypt",
+            "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-eterna",
+            "section": "Discover; product details"
+          },
+          {
+            "title": "Jotashield ColourLast Matt - Egypt",
+            "source": "https://www.jotun.com/eg-en/decorative/products/exterior/all-exterior-products/jotashield-colourlast-matt",
+            "section": "Discover; product details"
+          },
+          {
+            "title": "Majestic Pure Color - Egypt",
+            "source": "https://www.jotun.com/eg-en/products-and-services/products/majestic-pure-color-seap",
+            "section": "About; Technical details; Key features"
+          },
+          {
+            "title": "faq.md",
+            "source": "data/faq.md",
+            "section": null
+          },
+          {
+            "title": "Jotashield Matt - Egypt",
+            "source": "https://www.jotun.com/eg-en/products-and-services/products/jotashield-matt",
+            "section": "About; Technical details; Key features"
+          }
+        ],
+        "read_only": true,
+        "message": "Fenomastic Wonderwall is intended for interior use, and is washable, according to the catalog."
+      }
+    }
+  ]
+}
