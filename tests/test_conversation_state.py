@@ -67,3 +67,21 @@ def test_direct_state_questions(question, value):
     result = respond(question, state, FakeStore(), FakeListLLM(responses=['{"intent":"question"}']))
     assert result['read_only'] and value in result['message']
     assert state['requirements'] == {'height_m': 3, 'coats': 1}
+
+
+def test_explanation_is_grounded_and_read_only():
+    state = new_conversation()
+    state['requirements'] = {'product_names': ['Fenomastic Wonderwall'], 'use': 'interior'}
+    result = respond('Why recommend this paint?', state, FakeStore(),
+                     FakeListLLM(responses=['{"intent":"recommend"}']))
+    assert result['read_only'] and 'interior' in result['message']
+    assert not result['recommended_products']
+    assert state['requirements'] == {'product_names': ['Fenomastic Wonderwall'], 'use': 'interior'}
+
+
+def test_explanation_without_a_selection_asks_for_context():
+    state = new_conversation()
+    result = respond('Why recommend this paint?', state, FakeStore(),
+                     FakeListLLM(responses=['{"intent":"question"}']))
+    assert result['read_only'] and 'name the product' in result['message']
+    assert not state['requirements']

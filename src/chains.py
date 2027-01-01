@@ -175,8 +175,11 @@ def respond(question, state, store, llm, trace=None):
     if not updates.get('product_names') and current.get('product_names'):
         updates['product_names'] = current['product_names']
     requirements = {**previous, **updates}
+    explanation = bool(re.search(r'\b(why|explain)\b|ليه|ليش|اشرح|وضح', normalize(question)))
     if updates and (any(k in updates for k in ('length_m', 'width_m', 'height_m', 'coats', 'budget_egp', 'openings_m2'))):
         current['intent'] = 'calculate'
+    elif explanation:
+        current['intent'] = 'question'
     elif re.search(r'\bcompare\b|قارن|مقارنة', normalize(question)):
         current['intent'] = 'compare'
     elif updates.get('product_names') and re.search(r'\b(select|switch|use|choose|recommend)\b|اختار|استخدم|خلي|رشح', normalize(question)):
@@ -250,6 +253,20 @@ def respond(question, state, store, llm, trace=None):
         result['read_only'] = True
         result['message'] = result.get('notice') or ('مفيش إجابة موثّقة للسؤال ده في الكتالوج.' if ar
                                                       else 'The catalog does not contain a verified answer to that question.')
+        selected = updates.get('product_names') or previous.get('product_names') or [
+            r['name'] for r in state.get('recommendations', [])]
+        p = next((product for product in candidates if product['name'] in selected), None)
+        if explanation and p:
+            if ar:
+                use = {'interior': 'داخلي', 'exterior': 'خارجي'}.get(p['use'], p['use'])
+                washable = ' وقابل للغسيل' if p['washable'] == 'yes' else ''
+                result['message'] = f"{p['name']} مخصص للاستخدام {use}{washable} حسب بيانات المنتج."
+            else:
+                washable = ', and is washable' if p['washable'] == 'yes' else ''
+                result['message'] = f"{p['name']} is intended for {p['use']} use{washable}, according to the catalog."
+        elif explanation:
+            result['message'] = ('محتاج اسم المنتج أو ترشيح سابق عشان أوضح السبب.' if ar else
+                                 'Please name the product or request a recommendation first.')
         if re.search(r'coverage|تغطية|يغطي', question, re.I) and candidates:
             p = candidates[0]
             if p['coverage_min_m2_per_l'] and p['coverage_max_m2_per_l']:
