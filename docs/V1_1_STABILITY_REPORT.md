@@ -45,6 +45,10 @@ The implementation uses deterministic language patterns alongside model intent c
 
 The security review scanned the repository for common credential patterns, private keys and local user paths. No matches were found. The local `.env`, virtual environment and cache are excluded from version control. No catalog expansion or new agent was added.
 
+### Remote verification
+
+A clean HTTPS clone of `v1.1-stability` at `4728931a8efa4b7938711f0bc90ccff3f30e8576` contained the README, screenshots, notebook, documentation, datasets and evaluation records. Using the existing pinned environment, the clone rebuilt 15 FAISS chunks, passed 81 tests, started Streamlit with a healthy response, and passed all six original turns against local Ollama. The [remote clone trace](../results/remote_clone_smoke.json) records the live responses. This check reused the installed environment and cached models. The subsequent publication commit changes only this report and adds the clone trace.
+
 The final implementation commit is `fe4425dcf2b330650f5894a924c403569e893929`. The final report commit can be identified with `git log -1 --format=%H -- docs/V1_1_STABILITY_REPORT.md`. The final branch head can be checked with `git rev-parse HEAD`. A commit cannot contain its own hash. The final publication preserves `main` and the `v1.0.0` tag at `75460d22d1c8fffd91f2f7b3f4e1f51fbd4f14d5`.
 
 ### Earlier V1.1 pass
